@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DStarix Internship Guide</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+
+  <div class="wrap">
+    <header class="masthead">
+      <div class="masthead-text">
+        <p class="eyebrow">DStarix Generative AI Internship</p>
+        <h1>Guide Assistant</h1>
+      </div>
+      <div class="status" id="status">
+        <span class="dot" id="statusDot"></span>
+        <span id="statusText">checking…</span>
+      </div>
+    </header>
+
+    <main class="chat-shell">
+      <div class="chat-log" id="chatLog">
+          <div class="msg bot">
+            <div class="bubble">
+                  Welcome. I've read the internship's GitHub &amp; submission guide, so ask me anything about the internship like repo requirements, README structure, commit conventions, deadlines, or security rules — I'll answer.
+            </div>
+          </div>
+      </div>
+
+      <form class="composer" id="composerForm" autocomplete="off">
+        <input
+          type="text"
+          id="messageInput"
+          placeholder="e.g. What files does my repo need?"
+          maxlength="500"
+        />
+        <button type="submit" id="sendBtn">
+          <span>Ask</span>
+        </button>
+      </form>
+    </main>
+
+    <footer class="foot">
+      <span>Retrieval-Augmented Generation · FAISS vector search · Week 3 task</span>
+    </footer>
+  </div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
