@@ -1,6 +1,7 @@
 # DStarix Internship Guide Chatbot (RAG)
 
 ## Project Description
+
 A Retrieval-Augmented Generation (RAG) chatbot, delivered as a web app, that
 answers questions about the DStarix internship's GitHub & submission
 guidelines. Instead of relying on an LLM's general knowledge, the app
@@ -11,6 +12,7 @@ answers stay grounded in the actual document.
 Built for **Week 3 — Retrieval-Augmented Generation (RAG)**.
 
 ## Features
+
 - Web chat interface (Flask backend + vanilla HTML/CSS/JS frontend) — no CLI required
 - PDF document loader that extracts and chunks the internship guide
 - Overlapping character-based text splitter tuned for coherent chunks
@@ -21,23 +23,26 @@ Built for **Week 3 — Retrieval-Augmented Generation (RAG)**.
 - Graceful error handling if API keys are missing or a query has no relevant match
 
 ## Technologies Used
+
 - Python 3.10+
 - Flask (web server + API)
 - FAISS (`faiss-cpu`) — vector database
 - pypdf — PDF text extraction
 - Google Gemini API — embeddings and chat completion
-- Google Gemini API / Anthropic Claude API — optional chat completion providers
+- Google Gemini API
 - HTML / CSS / JavaScript — frontend chat UI
 
 ## Installation Instructions
 
 1. **Clone the repository**
+
    ```bash
    git clone <your-repo-url>
-   cd week-3-rag-chatbot
+   cd D-Starix Internship Guide Bot
    ```
 
 2. **Create and activate a virtual environment**
+
    ```bash
    python -m venv venv
    source venv/bin/activate      # Windows: venv\Scripts\activate
@@ -51,9 +56,11 @@ Built for **Week 3 — Retrieval-Augmented Generation (RAG)**.
 ## Setup Instructions
 
 1. **Configure environment variables**
+
    ```bash
    cp .env.example .env
    ```
+
    Then edit `.env` and fill in:
    - `GEMINI_API_KEY` — required for both embeddings and chat generation
    - `GEMINI_MODEL` — which Gemini model answers questions (defaults to `gemini-2.5-flash`)
@@ -78,7 +85,7 @@ Built for **Week 3 — Retrieval-Augmented Generation (RAG)**.
    ```bash
    python app.py
    ```
-2. Open your browser to **http://localhost:5000**
+2. Open your browser to **http://localhost:5050**
 3. Type a question about the internship guide, e.g.:
    - "What files does every repository need?"
    - "When is the weekly submission deadline?"
@@ -87,14 +94,16 @@ Built for **Week 3 — Retrieval-Augmented Generation (RAG)**.
    from the guide that were retrieved to generate the response.
 
 ### API (used internally by the frontend, also usable directly)
-| Method | Endpoint      | Body                        | Description                     |
-|--------|---------------|------------------------------|----------------------------------|
-| GET    | `/api/health` | —                             | Reports whether the bot is ready |
-| POST   | `/api/chat`   | `{"message": "your question"}`| Returns `{answer, sources}`      |
+
+| Method | Endpoint      | Body                           | Description                      |
+| ------ | ------------- | ------------------------------ | -------------------------------- |
+| GET    | `/api/health` | —                              | Reports whether the bot is ready |
+| POST   | `/api/chat`   | `{"message": "your question"}` | Returns `{answer, sources}`      |
 
 ## Project Structure
+
 ```
-week-3-rag-chatbot/
+D-Starix Internship Guide Bot/
 ├── app.py                  # Flask web server & API routes
 ├── rag_engine.py           # PDF loading, chunking, embeddings, FAISS store
 ├── llm_providers.py        # Gemini answer-generation logic
@@ -115,17 +124,20 @@ week-3-rag-chatbot/
 ## Example Outputs
 
 **Q: What files does every repository need?**
+
 > Every repository should include: complete source code, a README.md,
 > requirements.txt, a .gitignore, and any additional project files required
 > for execution. If your project uses environment variables, include a
 > sample configuration file such as .env.example.
 
 **Q: When is the weekly submission deadline?**
+
 > Weekly assignments must be submitted before the start of the following
 > week — specifically, every Sunday, with all repository links submitted
 > before Monday begins.
 
 ## Notes on RAG Architecture
+
 1. **Load** — `rag_engine.load_pdf_text()` extracts raw text from the PDF.
 2. **Split** — `rag_engine.split_text()` breaks the text into ~800-character
    overlapping chunks on sentence boundaries where possible.
